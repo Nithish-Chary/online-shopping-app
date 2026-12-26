@@ -1,0 +1,18 @@
+<%@ page pageEncoding="UTF-8" %>
+<form method="post" action="/vendor/save" class="edit">
+  <%@ include file="csrf.jspf" %>
+  <c:if test="${not empty listing}">
+    <input type="hidden" name="id" value="${listing.id}">
+    <input type="hidden" name="revision" value="${listing.revision}">
+  </c:if>
+  <label>Product name<input name="name" required maxlength="80" value="${fn:escapeXml(listing.productName)}"></label>
+  <label>Category<select name="category">
+    <c:forEach var="cat" items="${categories}">
+      <option ${cat == listing.category ? 'selected' : ''}>${cat}</option>
+    </c:forEach>
+  </select></label>
+  <label>Price (USD)<input name="price" type="number" step="0.01" min="0.01" max="999999.99" required value="${listing.price}"></label>
+  <label>Stock<input name="stock" type="number" min="0" max="99999" required value="${listing.stockQuantity}"></label>
+  <label class="description">Description<input name="description" maxlength="240" required value="${fn:escapeXml(listing.productDescription)}"></label>
+  <button>Save product</button>
+</form>
