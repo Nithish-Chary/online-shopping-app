@@ -1,0 +1,48 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1" isELIgnored="false" %>
+<%@page import="java.util.*"%>
+<%@page import="com.genpact.online_shopping_app.entity.User"%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Users</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center text-primary">Admin - Users</h2>
+        <table class="table table-bordered table-striped">
+            <thead class="table-primary ">
+                <tr class="bg-dark-violet text-white">
+                    <th>User Id</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <%
+                    List<User> userList = (List<User>) request.getAttribute("userList");
+                    if (userList != null) {
+                        for (User user : userList) {
+                %>
+                <tr>
+                    <td><%= user.getUserId() %></td>
+                    <td><%= user.getUserName() %></td>
+                    <td><%= user.getEmail() %></td>
+                    <td><%= user.getPassword() %></td>
+                    <td><%= user.getPhone() %></td>
+                    <td><a href="delete/user/<%= user.getUserId() %>" class="btn btn-danger btn-sm">Delete</a></td>
+                </tr>
+                <%
+                        }
+                    }
+                %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
